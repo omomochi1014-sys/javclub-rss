@@ -14,6 +14,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add javclub-ltx.xml
+          git add javclub-ltx.xml seen.json
           git diff --cached --quiet || git commit -m "Update RSS"
           git push
