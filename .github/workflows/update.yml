@@ -1,0 +1,19 @@
+name: Update RSS
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 make_feed.py ltx javclub-ltx.xml
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add javclub-ltx.xml
+          git diff --cached --quiet || git commit -m "Update RSS"
+          git push
